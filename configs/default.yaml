@@ -1,0 +1,34 @@
+# default training config for the seq2seq chatbot
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  pairs_file: data/processed/pairs.tsv
+  vocab_file: data/processed/vocab.json
+  min_count: 3
+  max_len: 12
+
+model:
+  hidden: 512
+  embed: 256
+  enc_layers: 2
+  dec_layers: 2
+  dropout: 0.1
+  attn: dot      # dot | general | concat
+  vocab_size: 10000
+
+train:
+  batch_size: 64
+  epochs: 25
+  lr: 0.0005
+  clip: 50.0
+  teacher_forcing: 1.0
+  print_every: 100
+  save_every: 1
+  device: cuda
+  seed: 1234
+  out_dir: runs
+
+decode:
+  max_len: 12
+  beam: 5
