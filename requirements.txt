@@ -1,0 +1,9 @@
+torch==1.9.0
+Flask==2.0.1
+sentencepiece==0.1.96
+numpy==1.20.3
+nltk==3.6.2
+pytest==6.2.4
+mlflow==1.18.0
+PyYAML==5.4.1
+tqdm==4.61.1
