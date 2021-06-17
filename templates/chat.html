@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>chatbot</title>
+<style>
+  body { font-family: sans-serif; max-width: 640px; margin: 24px auto; padding: 0 12px; }
+  h1 { font-size: 18px; }
+  #log { border: 1px solid #ccc; border-radius: 6px; padding: 12px; height: 360px; overflow-y: auto; background: #fafafa; }
+  .row { margin: 6px 0; }
+  .me  { color: #036; }
+  .bot { color: #060; }
+  form { display: flex; margin-top: 12px; }
+  input[type=text] { flex: 1; padding: 8px; }
+  button { padding: 8px 14px; margin-left: 6px; }
+</style>
+</head>
+<body>
+<h1>seq2seq chatbot (cornell)</h1>
+<div id="log"></div>
+<form id="f">
+  <input id="msg" type="text" autocomplete="off" placeholder="say hi..." />
+  <button type="submit">send</button>
+</form>
+<script>
+const log = document.getElementById('log');
+const f = document.getElementById('f');
+const inp = document.getElementById('msg');
+
+function add(line, cls) {
+  const div = document.createElement('div');
+  div.className = 'row ' + cls;
+  div.textContent = line;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+
+f.addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const text = inp.value.trim();
+  if (!text) return;
+  add('you: ' + text, 'me');
+  inp.value = '';
+  try {
+    const r = await fetch('/chat', {
+      method: 'POST',
+      headers: {'content-type': 'application/json'},
+      body: JSON.stringify({message: text, beam: 5})
+    });
+    const data = await r.json();
+    if (data.reply) add('bot: ' + data.reply, 'bot');
+    else add('bot: [' + (data.error || 'error') + ']', 'bot');
+  } catch (e) {
+    add('bot: [network error]', 'bot');
+  }
+});
+</script>
+</body>
+</html>
