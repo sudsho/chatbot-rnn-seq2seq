@@ -46,7 +46,8 @@ class Attention(nn.Module):
             self.Wa = nn.Linear(hidden, hidden, bias=False)
         elif method == "concat":
             self.Wa = nn.Linear(hidden * 2, hidden, bias=False)
-            self.v = nn.Parameter(torch.rand(hidden))
+            # smaller init seems to help concat scoring
+            self.v = nn.Parameter(torch.empty(hidden).uniform_(-0.1, 0.1))
 
     def score(self, h, enc_out):
         # h: (B, 1, H)   enc_out: (B, T, H)
