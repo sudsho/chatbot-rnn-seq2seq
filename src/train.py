@@ -115,6 +115,10 @@ def main():
 
     model = build_model(cfg, vocab).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=cfg["train"]["lr"])
+    # halve lr if val loss plateaus
+    sched = torch.optim.lr_scheduler.ReduceLROnPlateau(
+        opt, mode="min", factor=0.5, patience=2,
+    )
 
     out_dir = cfg["train"]["out_dir"]
     os.makedirs(out_dir, exist_ok=True)
@@ -163,6 +167,7 @@ def main():
                 step=epoch,
             )
 
+        sched.step(val_loss)
         if val_loss < best_val:
             best_val = val_loss
             ckpt = {
