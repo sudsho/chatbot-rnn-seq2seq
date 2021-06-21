@@ -46,8 +46,11 @@ class Vocab:
         counter = Counter()
         for s in sentences:
             counter.update(tokenize(s))
-        # keep tokens >= min_count, sorted by freq
-        ranked = [t for t, c in counter.most_common() if c >= self.min_count]
+        # keep tokens >= min_count, sorted by freq desc then token (stable)
+        ranked = sorted(
+            (t for t, c in counter.items() if c >= self.min_count),
+            key=lambda t: (-counter[t], t),
+        )
         if self.vocab_size:
             limit = max(0, self.vocab_size - len(SPECIAL))
             ranked = ranked[:limit]
