@@ -45,6 +45,8 @@ class ChatDataset(Dataset):
 def collate(batch, pad_idx):
     # sort by source length (desc) for pack_padded_sequence
     batch = sorted(batch, key=lambda x: len(x[0]), reverse=True)
+    if not batch:
+        return None
     src_lens = [len(s) for s, _ in batch]
     tgt_lens = [len(t) for _, t in batch]
     max_s, max_t = max(src_lens), max(tgt_lens)
