@@ -2,6 +2,8 @@ import torch
 
 from src.model import Encoder, Decoder, Attention, Seq2Seq
 
+torch.manual_seed(0)
+
 
 def _make_seq2seq(vocab_size=20, hidden=16, embed=12, attn="dot"):
     enc = Encoder(vocab_size, embed, hidden, n_layers=1, dropout=0.0, pad_idx=0)
