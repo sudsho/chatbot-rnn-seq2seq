@@ -56,8 +56,25 @@ good night .
 ```bash
 pip install -r requirements.txt
 bash data/download.sh
+python data/extract_pairs.py
 python -m src.preprocess --config configs/default.yaml
 python -m src.train --config configs/default.yaml
+```
+
+Tested with Python 3.8 and PyTorch 1.9 on a single GTX 1080 Ti (~3 hr to
+25 epochs).
+
+### Docker
+
+```bash
+docker build -t chatbot-seq2seq .
+docker run -p 5000:5000 -e CHATBOT_CKPT=/app/runs/best.pt -v $(pwd)/runs:/app/runs chatbot-seq2seq
+```
+
+### Tests
+
+```bash
+pytest -q tests/
 ```
 
 ## Chat
