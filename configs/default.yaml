@@ -13,8 +13,8 @@ model:
   embed: 256
   enc_layers: 2
   dec_layers: 2
-  dropout: 0.1
-  attn: dot      # dot | general | concat
+  dropout: 0.2
+  attn: general  # dot | general | concat. general worked best in my run.
   vocab_size: 10000
 
 train:
