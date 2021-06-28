@@ -28,6 +28,14 @@ Run `bash data/download.sh` to fetch and unpack it.
 - training: masked NLL loss, teacher forcing, gradient clipping
 - decoding: greedy + beam search (configurable width)
 
+```
+input -> tokens -> [Encoder bi-GRU] -> enc_out + h
+                                          |
+                  [Decoder GRU] <- attention(h, enc_out)
+                       |
+                    softmax -> next token
+```
+
 ## Results
 
 After ~25 epochs on 64k filtered Q-A pairs:
