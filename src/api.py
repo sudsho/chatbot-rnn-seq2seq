@@ -26,4 +26,8 @@ class ChatService:
 
 def get_default_service():
     ckpt = os.environ.get("CHATBOT_CKPT", "runs/best.pt")
+    if not os.path.exists(ckpt):
+        raise FileNotFoundError(
+            "checkpoint not found at %s. set CHATBOT_CKPT or train first." % ckpt
+        )
     return ChatService(ckpt, device="cpu")
