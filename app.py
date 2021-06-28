@@ -42,7 +42,9 @@ def create_app(service=None):
 
     @app.route("/health", methods=["GET"])
     def health():
-        return jsonify({"status": "ok"})
+        # report whether the model is loaded already; cheap check
+        loaded = _svc["obj"] is not None
+        return jsonify({"status": "ok", "model_loaded": loaded})
 
     return app
 
