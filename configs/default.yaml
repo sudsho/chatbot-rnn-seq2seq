@@ -22,7 +22,7 @@ train:
   epochs: 25
   lr: 0.0005
   clip: 50.0
-  teacher_forcing: 1.0
+  teacher_forcing: 0.9
   print_every: 100
   save_every: 1
   device: cuda
@@ -32,3 +32,5 @@ train:
 decode:
   max_len: 12
   beam: 5
+  # don't repeat same trigram (helps with degenerate "i don t know" loops)
+  block_repeat_trigram: true
