@@ -112,7 +112,9 @@ class Seq2Seq(nn.Module):
         enc_out, enc_h = self.encoder(src, src_lens)
         # take the encoder hidden as the decoder init
         dec_h = enc_h
-        src_mask = (src != self.pad_idx)
+        # pad_packed_sequence trims enc_out to max(src_lens), which can be
+        # shorter than the raw padded src width, so align the mask to enc_out
+        src_mask = (src != self.pad_idx)[:, : enc_out.size(1)]
 
         all_logits = []
         prev = tgt[:, :1]  # SOS

@@ -4,6 +4,49 @@ Conversational chatbot trained on the Cornell Movie-Dialogs Corpus using an
 encoder-decoder RNN with Luong attention. Greedy and beam-search decoding,
 small Flask chat UI for demoing.
 
+## Quick start (tiny-CPU smoke, no GPU/download)
+
+The full chatbot needs the Cornell corpus (a download) and a GPU to train to
+useful quality. To prove the model, loss, and decoding actually run end to end
+with none of that, there is a tiny-CPU smoke: a tiny seq2seq RNN trained a few
+steps on a small SYNTHETIC prompt->response task (deterministic mapping over a
+tiny vocab, no download). It checks encoder/decoder shapes, that the loss goes
+down, and greedy-decodes a held-out prompt.
+
+```bash
+python scripts/smoke.py     # or: make smoke
+```
+
+Real output:
+
+```
+synthetic pairs: 48 | vocab size: 14
+tiny model params: 43966
+shape checks passed | enc_out (4, 5, 48) | enc_h (1, 4, 48) | logits (4, 5, 14)
+epoch  0 | loss 2.4716
+epoch  5 | loss 0.9579
+epoch 10 | loss 0.3431
+epoch 15 | loss 0.0650
+epoch 20 | loss 0.0173
+epoch 25 | loss 0.0124
+epoch 29 | loss 0.0763
+loss decreased: 2.4716 -> 0.0763
+prompt : 'how are you'
+reply  : 'you are how'  (target reverse: 'you are how')
+
+SMOKE OK
+```
+
+Tests (30 passing, includes the smoke path):
+
+```bash
+python -m pytest -q tests/     # or: make test
+```
+
+The synthetic task here is just "reverse the prompt tokens" so a tiny model can
+learn it in seconds on CPU. The headline conversational results below need a GPU
+and the real Cornell Movie-Dialogs corpus; that path is unchanged.
+
 ## Why
 
 I wanted to build a seq2seq chatbot from scratch in PyTorch (not just call
